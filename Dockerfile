@@ -22,7 +22,7 @@ COPY ./restore.sh /
 RUN sed -i 's/^start_baihu_server "\$@"$/sh \/restore.sh/' /app/docker-entrypoint.sh \
     && echo "========== 修改后的 ENTRYPOINT ==========" \
     && tail -n 15 /app/docker-entrypoint.sh \
-    && grep -q '^sh /restore.sh$' /app/docker-entrypoint.shh
+    && grep -q '^sh /restore.sh$' /app/docker-entrypoint.sh
 
 RUN mise exec python@3.13.12 -- pip install requests
 RUN mise use -g python@3.13.12
